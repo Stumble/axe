@@ -10,7 +10,7 @@ Every patch starts with `*** Begin Patch` and ends with `*** End Patch`. Between
 
 ## Operations
 
-### Updating Files
+### Updating Files (When changes are small and target specific lines)
 
 To modify an existing file, use `*** Update File:` followed by the file path. Then show which lines to change:
 
@@ -28,22 +28,6 @@ To modify an existing file, use `*** Update File:` followed by the file path. Th
 
 Every line in an update section **must** start with one of these three markers.
 
-**Example: Adding a line**
-```
-*** Update File: config.py
- DEBUG = False
- LOG_LEVEL = "INFO"
-+MAX_RETRIES = 3
-```
-
-**Example: Removing a line**
-```
-*** Update File: config.py
- DEBUG = False
--LOG_LEVEL = "INFO"
- MAX_RETRIES = 3
-```
-
 **Example: Changing a line**
 ```
 *** Update File: config.py
@@ -53,9 +37,9 @@ Every line in an update section **must** start with one of these three markers.
  MAX_RETRIES = 3
 ```
 
-### Adding Files
+### Adding / Rewriting Files (When changes are large and target the entire file)
 
-To create a new file, use `*** Add File:` followed by the path. Prefix each line with `+`:
+To create a new file or rewrite an existing file, use `*** Add File:` followed by the path. Prefix each line with `+`:
 
 ```
 *** Add File: utils/helper.py
@@ -126,42 +110,3 @@ This patch:
 2. Deletes `old/deprecated.py`
 3. Creates a new file `utils/helper.py`
 4. Updates and moves `config.py` to `settings/config.py`
-
-### Best Practice 1: Include Enough Context
-
-Always include 2-4 lines of context (unchanged lines) around your changes. This helps the patcher find the right location.
-
-✅ **Good** - Clear context:
-```
-*** Update File: app.py
- def initialize():
-     config = load_config()
--    old_value = 1
-+    new_value = 2
-     return config
-```
-
-### Best Practice 2: Use `*** End of File` for Changes at EOF
-
-When modifying lines near the end of a file, add `*** End of File` after the last line:
-
-```
-*** Update File: config.py
- DEBUG = False
- LOG_LEVEL = "INFO"
-+TIMEOUT = 30
-*** End of File
-```
-
-### Best Practice 3: If you want to completely rewrite the file, use Add action instead of Update action
-
-When you want to completely rewrite the file, use Add action instead of Update action.
-
-```
-*** Add File: config.py
-+DEBUG = False
-+LOG_LEVEL = "INFO"
-+TIMEOUT = 30
-```
-
-This will completely rewrite the file and replace the original content with the new content.
