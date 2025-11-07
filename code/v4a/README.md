@@ -8,34 +8,9 @@ Every patch starts with `*** Begin Patch` and ends with `*** End Patch`. Between
 *** End Patch
 ```
 
+Before writing a patch, you should THINK DEEP on WHICH OPERATION TO USE. If the changes are small and target specific lines, use `*** Update File:`. If the changes are large and target the entire file, use `*** Add File:`.
+
 ## Operations
-
-### Updating Files (When changes are small and target specific lines)
-
-To modify an existing file, use `*** Update File:` followed by the file path. Then show which lines to change:
-
-```
-*** Update File: src/hello.py
- def greet(name):
--    return "Hi"
-+    return f"Hello, {name}!"
-```
-
-**The three line markers:**
-- **` ` (space)** = Context line (unchanged). Used to locate where the change should happen.
-- **`-`** = Remove this line
-- **`+`** = Add this line
-
-Every line in an update section **must** start with one of these three markers.
-
-**Example: Changing a line**
-```
-*** Update File: config.py
- DEBUG = False
--LOG_LEVEL = "INFO"
-+LOG_LEVEL = "DEBUG"
- MAX_RETRIES = 3
-```
 
 ### Adding / Rewriting Files (When changes are large and target the entire file)
 
@@ -48,6 +23,33 @@ To create a new file or rewrite an existing file, use `*** Add File:` followed b
 +
 +def format_output(value):
 +    return f"Result: {value}"
+```
+
+### Updating Files (When changes are small and target specific lines)
+
+To modify an existing file, use `*** Update File:` followed by the file path. Then show which lines to change:
+
+```
+*** Update File: src/hello.py
+ def greet(name):
+-    print("Hello")
+-    return "Hi"
++    print("Hello, World!")
++    return f"Hello, {name}!"
+```
+
+**The three line markers (Every line in an update section **must** start with one of these three markers):**
+- **` ` (space)** = Context line (unchanged). Used to locate where the change should happen.
+- **`-`** = Remove this line
+- **`+`** = Add this line
+
+**Example: Changing a line**
+```
+*** Update File: config.py
+ DEBUG = False
+-LOG_LEVEL = "INFO"
++LOG_LEVEL = "DEBUG"
+ MAX_RETRIES = 3
 ```
 
 ### Deleting Files
