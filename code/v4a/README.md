@@ -153,9 +153,9 @@ When modifying lines near the end of a file, add `*** End of File` after the las
 *** End of File
 ```
 
-### Best Practice 3: Use Add Action Instead of Update Action To Completely Rewrite the File
+### Best Practice 3: If you want to completely rewrite the file, use Add action instead of Update action
 
-Use Add action instead of Update action to completely rewrite the file. This is preferred. Unless your changes is very targeted and focused that only contains a few lines of code. (less than 20 lines of code).
+When you want to completely rewrite the file, use Add action instead of Update action.
 
 ```
 *** Add File: config.py
