@@ -1135,6 +1135,31 @@ DEBUG = True`, fs.files["settings/config.py"])
 	s.False(exists)
 }
 
+func (s *PatchSuite) TestREADME_BestPractice3_AddFileToRewrite() {
+	// Tests Best Practice 3: Use Add File to completely rewrite an existing file
+	patchText := `
+*** Begin Patch
+*** Add File: config.py
++DEBUG = False
++LOG_LEVEL = "INFO"
++TIMEOUT = 30
+*** End Patch
+`
+
+	fs := newFakeFileSystem(map[string]string{
+		"config.py": `OLD_CONFIG = True
+LEGACY_SETTING = "deprecated"`,
+	})
+
+	result, err := ApplyPatch(fs, patchText)
+	s.Require().NoError(err)
+	s.Equal("Done!", result)
+	// The file should be completely rewritten with the new content
+	s.Equal(`DEBUG = False
+LOG_LEVEL = "INFO"
+TIMEOUT = 30`, fs.files["config.py"])
+}
+
 func (s *PatchSuite) TestREADME_EndOfFileMarker() {
 	// Tests End of File marker for EOF changes
 	patchText := `

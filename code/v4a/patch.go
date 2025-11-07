@@ -209,9 +209,8 @@ func (p *Parser) parse() error {
 			if _, exists := p.Patch.Actions[path]; exists {
 				return diffErrorf("Duplicate add for file: %s", path)
 			}
-			if _, ok := p.CurrentFiles[path]; ok {
-				return diffErrorf("Add File Error - file already exists: %s", path)
-			}
+			// Allow Add File to rewrite existing files (Best Practice 3)
+			// This is preferred for complete file rewrites
 			action, err := p.parseAddFile()
 			if err != nil {
 				return err
@@ -517,8 +516,14 @@ func patchToCommit(patch Patch, orig map[string]string) (Commit, error) {
 			if action.NewFile == nil {
 				return Commit{}, diffErrorf("ADD action without file content")
 			}
+			// Support Add action to rewrite existing files (Best Practice 3)
+			var oldContent *string
+			if existing, exists := orig[path]; exists {
+				oldContent = &existing
+			}
 			commit.Changes[path] = FileChange{
 				Type:       ActionAdd,
+				OldContent: oldContent,
 				NewContent: action.NewFile,
 			}
 		case ActionUpdate:
@@ -660,7 +665,10 @@ func processPatch(
 	removeFn RemoveFn,
 ) (string, error) {
 	paths := identifyFilesNeeded(text)
-	orig, err := loadFiles(paths, openFn)
+	// Also load files being Added (Best Practice 3: Add can rewrite existing files)
+	addPaths := identifyFilesAdded(text)
+	allPaths := append(paths, addPaths...)
+	orig, err := loadFiles(allPaths, openFn)
 	if err != nil {
 		return "", err
 	}

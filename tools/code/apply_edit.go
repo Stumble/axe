@@ -13,6 +13,7 @@ import (
 	"github.com/rs/zerolog/log"
 
 	cont "github.com/stumble/axe/code/container"
+	"github.com/stumble/axe/code/v4a"
 )
 
 const (
@@ -21,7 +22,11 @@ const (
 )
 
 //go:embed apply_edit.md
-var ApplyEditDoc string
+var applyEditDoc string
+
+func ApplyEditDoc() string {
+	return applyEditDoc + "\n\n" + v4a.Prompt
+}
 
 // ApplyEditTool applies a CodeOutput XML to an in-memory CodeContainer and persists changes to disk.
 //

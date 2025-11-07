@@ -127,9 +127,7 @@ This patch:
 3. Creates a new file `utils/helper.py`
 4. Updates and moves `config.py` to `settings/config.py`
 
-## Best Practices
-
-### 1. Include Enough Context
+### Best Practice 1: Include Enough Context
 
 Always include 2-4 lines of context (unchanged lines) around your changes. This helps the patcher find the right location.
 
@@ -143,7 +141,7 @@ Always include 2-4 lines of context (unchanged lines) around your changes. This 
      return config
 ```
 
-### 2. Use `*** End of File` for Changes at EOF
+### Best Practice 2: Use `*** End of File` for Changes at EOF
 
 When modifying lines near the end of a file, add `*** End of File` after the last line:
 
@@ -155,14 +153,15 @@ When modifying lines near the end of a file, add `*** End of File` after the las
 *** End of File
 ```
 
-### 3. Match Exact Indentation
+### Best Practice 3: Use Add Action Instead of Update Action To Completely Rewrite the File
 
-The indentation in your patch must exactly match the original file (spaces vs tabs, number of spaces).
+Use Add action instead of Update action to completely rewrite the file. This is preferred. Unless your changes is very targeted and focused that only contains a few lines of code. (less than 20 lines of code).
 
-✅ **Good** - Correct indentation (if file uses 4 spaces):
 ```
-*** Update File: code.py
- def foo():
--    return 1
-+    return 2
+*** Add File: config.py
++DEBUG = False
++LOG_LEVEL = "INFO"
++TIMEOUT = 30
 ```
+
+This will completely rewrite the file and replace the original content with the new content.
