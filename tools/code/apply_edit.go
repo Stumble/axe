@@ -13,7 +13,7 @@ import (
 	"github.com/rs/zerolog/log"
 
 	cont "github.com/stumble/axe/code/container"
-	"github.com/stumble/axe/code/v4a"
+	"github.com/stumble/axe/code/srd"
 )
 
 const (
@@ -25,7 +25,7 @@ const (
 var applyEditDoc string
 
 func ApplyEditDoc() string {
-	return applyEditDoc + "\n\n" + v4a.Prompt
+	return applyEditDoc + "\n\n" + srd.Prompt
 }
 
 // ApplyEditTool applies a CodeOutput XML to an in-memory CodeContainer and persists changes to disk.
@@ -51,7 +51,7 @@ func (t *ApplyEditTool) Info(ctx context.Context) (*schema.ToolInfo, error) {
 			"code_output": {
 				Type:     schema.String,
 				Required: true,
-				Desc:     "v4a diff text format string of CodeOutput edits to apply.",
+				Desc:     "SRD diff text format string of CodeOutput edits to apply.",
 			},
 		}),
 	}, nil

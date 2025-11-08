@@ -1,4 +1,4 @@
-package v4a
+package srd
 
 // A self-contained pure-Go 1.20+ utility for applying human-readable
 // “pseudo-diff” patch files to a collection of text files.

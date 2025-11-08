@@ -1,4 +1,4 @@
-package v4a
+package srd
 
 import (
 	_ "embed"
