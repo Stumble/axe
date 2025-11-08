@@ -82,7 +82,10 @@ func (t *ApplyEditTool) InvokableRun(ctx context.Context, argumentsInJSON string
 
 	co, err := cont.ParseCodeOutput(xmlPayload)
 	if err != nil {
-		return fmt.Sprintf("apply_edit: failed to parse CodeOutput XML: %v", err), nil
+		// just use the payload as is
+		co = cont.CodeOutput{
+			Patch: xmlPayload,
+		}
 	}
 
 	msg, err := t.Code.Apply(co)
