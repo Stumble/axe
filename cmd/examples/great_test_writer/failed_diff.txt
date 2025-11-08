@@ -1,0 +1,176 @@
+*** Begin Patch
+*** Update File: demo/add_test.go
+-package demo
+-
+-import (
+-	"fmt"
+-	"testing"
+-)
+-
+-func TestAdd(t *testing.T) {
+-	tests := []struct {
+-		a, b, expected int
+-	}{
+-		{
+-			a:        1,
+-			b:        2,
+-			expected: 3,
+-		},
+-		{
+-			a:        1,
+-			b:        2,
+-			expected: 3,
+-		},
+-	}
+-	for _, test := range tests {
+-		t.Run(fmt.Sprintf("Add(%d, %d)", test.a, test.b), func(t *testing.T) {
+-			actual := Add(test.a, test.b)
+-			if actual != test.expected {
+-				t.Errorf("Add(%d, %d) = %d, expected %d", test.a, test.b, actual, test.expected)
+-			}
+-		})
+-	}
+-}
++package demo
++
++import (
++	"math/big"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/suite"
++)
++
++type AddTestSuite struct {
++	suite.Suite
++}
++
++func (s *AddTestSuite) TestAdd_TableDriven() {
++	tests := []struct {
++		name     string
++		a, b     int
++		expected int
++	}{
++		{
++			name:     "positive numbers",
++			a:        1,
++			b:        2,
++			expected: 3,
++		},
++		{
++			name:     "zero",
++			a:        0,
++			b:        0,
++			expected: 0,
++		},
++		{
++			name:     "negative numbers",
++			a:        -1,
++			b:        -2,
++			expected: -3,
++		},
++		{
++			name:     "mixed sign",
++			a:        -1,
++			b:        2,
++			expected: 1,
++		},
++	}
++	for _, tt := range tests {
++		s.Run(tt.name, func() {
++			actual := Add(tt.a, tt.b)
++			assert.Equal(s.T(), tt.expected, actual)
++		})
++	}
++}
++
++func (s *AddTestSuite) TestSuperAdd_TableDriven() {
++	tests := []struct {
++		name     string
++		a, b     string
++		expected string
++	}{
++		{
++			name:     "big positive numbers",
++			a:        "1000000000000000000000000",
++			b:        "2000000000000000000000000",
++			expected: "3000000000000000000000000",
++		},
++		{
++			name:     "zero",
++			a:        "0",
++			b:        "0",
++			expected: "0",
++		},
++		{
++			name:     "negative numbers",
++			a:        "-1",
++			b:        "-2",
++			expected: "-3",
++		},
++	}
++	for _, tt := range tests {
++		s.Run(tt.name, func() {
++			a := new(big.Int)
++			b := new(big.Int)
++			a.SetString(tt.a, 10)
++			b.SetString(tt.b, 10)
++			expected := new(big.Int)
++			expected.SetString(tt.expected, 10)
++			result := SuperAdd(a, b)
++			assert.Equal(s.T(), expected.String(), result.String())
++		})
++	}
++}
++
++// Internal function test: UltraAdd
++type intAdder int
++
++func (a intAdder) Add(x, y intAdder) intAdder {
++	return a + y
++}
++
++func (s *AddTestSuite) TestUltraAdd_TableDriven() {
++	tests := []struct {
++		name     string
++		a, b     intAdder
++		expected intAdder
++	}{
++		{
++			name:     "positive numbers",
++			a:        1,
++			b:        2,
++			expected: 3,
++		},
++		{
++			name:     "zero",
++			a:        0,
++			b:        0,
++			expected: 0,
++		},
++		{
++			name:     "negative numbers",
++			a:        -1,
++			b:        -2,
++			expected: -3,
++		},
++		{
++			name:     "mixed sign",
++			a:        -1,
++			b:        2,
++			expected: 1,
++		},
++	}
++	for _, tt := range tests {
++		s.Run(tt.name, func() {
++			actual := UltraAdd(tt.a, tt.b)
++			assert.Equal(s.T(), tt.expected, actual)
++		})
++	}
++}
++
++func TestAddTestSuite(t *testing.T) {
++	suite.Run(t, new(AddTestSuite))
++}
+*** End of File
+*** End Patch
